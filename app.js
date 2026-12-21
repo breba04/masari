@@ -14,6 +14,8 @@ const forms={
 function edit(k,id,preset={}){
  const old=db[k].find(x=>x.id===id),o=old||{date:iso(),repeat:'once',weight:1,method:'stages',status:'نشط',...preset};
  $('dialog').innerHTML=`<form method="dialog">${forms[k]().map(([n,l,t])=>{const v=Array.isArray(o[n])?o[n].join(','):o[n]??'';return `<label>${l}${Array.isArray(t)?`<select name="${n}">${opts(t,v)}</select>`:`<input name="${n}" type="${t||'text'}" step="any" value="${esc(v)}" ${n==='name'||n==='title'?'required':''}>`}</label>`}).join('')}<button>حفظ</button><button value="x" formnovalidate>إلغاء</button></form>`;
+ const gs=$('[name=goalId]'),ss=$('[name=stageId]');
+ if(gs&&ss){const sync=()=>{const k=ss.value;ss.innerHTML=opts([['','بدون'],...db.stages.filter(x=>gs.value&&x.goalId===gs.value).map(x=>[x.id,x.name])],k)};gs.onchange=()=>{ss.value='';sync()};sync()}
  $('form').onsubmit=e=>{if(e.submitter.value==='x')return;const f=Object.fromEntries(new FormData(e.target));
   if(k==='tasks'){f.days=f.days.split(/[,،]/).filter(x=>x.trim()).map(Number);f.date=f.date||iso()}
   if(k==='log')f.date=f.date||iso();
@@ -45,7 +47,7 @@ function render(){const d=iso();let h='';
   <h2>المهام</h2>${btn(`edit('tasks',null,${p})`,'إضافة مهمة')}${list(db.tasks.filter(t=>t.goalId===cur),t=>task(t,t.repeat==='once'?t.date:d))}
   <h2>الإنجازات</h2>${btn(`edit('log',null,${p})`,'تسجيل إنجاز')}${list(recent(db.log.filter(l=>l.goalId===cur)),entry)}`}
  if(view==='data')h=`<h1>البيانات</h1><p>محفوظة على هذا الجهاز فقط، ولا توجد مزامنة.</p>${btn('backup()','تصدير نسخة احتياطية')}<label class="file">استعادة نسخة أو استيراد أهدافي<input type="file" accept=".json" onchange="restore(this.files[0])"></label>`;
- $('main').innerHTML=h}
+ $('main').innerHTML=h;$('#sub').textContent=new Date().toLocaleDateString('ar',{weekday:'long',day:'numeric',month:'long'});document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(view==='goal'?'goals':view)))}
 function up(id){const a=db.stages,i=a.findIndex(s=>s.id===id);let j=i-1;while(j>=0&&a[j].goalId!==a[i].goalId)j--;if(j>=0)[a[i],a[j]]=[a[j],a[i]];save()}
 function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download=`backup-${iso()}.json`;a.click()}
 async function restore(f){try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;if(confirm('ستُستبدل كل البيانات الحالية. متابعة؟')){db=d;view='home';save()}}catch{alert('الملف ليس نسخة احتياطية صالحة. لم يتغير شيء.')}}
