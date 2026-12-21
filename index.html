@@ -1,0 +1,12 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مساري</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#14575a">
+<style>:root{color-scheme:light dark;--a:light-dark(#14575a,#7fd1c4);--bg:light-dark(#f3f7f6,#10201f);--c:light-dark(#fff,#182c2b)}
+*{box-sizing:border-box}body{margin:0 auto;max-width:640px;background:var(--bg);font:16px/1.6 system-ui,sans-serif;padding:12px 12px 140px}h1,h2{color:var(--a)}
+button,input,select,.file{min-height:44px;font:inherit;border-radius:10px;border:1px solid var(--a);padding:6px 12px}button{background:none;color:var(--a);margin:2px}
+ul{list-style:none;padding:0}li,article{background:var(--c);border-radius:12px;padding:10px;margin:8px 0}li{display:flex;align-items:center;gap:4px}li span{flex:1}small{display:block;opacity:.7}li button{font-size:13px}
+.check{width:44px;border-radius:50%;flex:none}.ok .check{background:var(--a);color:var(--bg)}.ok span{text-decoration:line-through}.bar{height:8px;background:#8883;border-radius:8px}.bar i{display:block;height:100%;background:var(--a);border-radius:8px}
+nav,.quick{position:fixed;inset-inline:0;bottom:0;display:flex;justify-content:center;background:var(--c);padding:6px}.quick{bottom:58px}nav button,.quick button{flex:1;max-width:200px}
+dialog{width:min(94vw,480px);border-radius:16px}label{display:block}input,select{width:100%}</style>
+<main></main><dialog></dialog>
+<div class="quick"><button onclick="edit('tasks')">+ مهمة</button><button onclick="edit('log')">+ إنجاز</button></div>
+<nav><button onclick="view='home';render()">اليوم</button><button onclick="view='goals';render()">الأهداف</button><button onclick="view='data';render()">البيانات</button></nav>
+<script src="logic.js"></script><script src="app.js"></script></html>
